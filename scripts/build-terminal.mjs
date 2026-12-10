@@ -72,20 +72,20 @@ function build(t) {
     const n = block.cmd.length;
     const cmdX = PAD_X + PROMPT_CHARS * CHAR;
     const typeDur = (n + 1) * TYPE;
-    const widths = Array.from({ length: n + 1 }, (_, k) => k * CHAR);
-    widths[n] = 2000; // reveal fully at the end, whatever the real font width is
-
-    defs += `<clipPath id="c${i}"><rect x="${cmdX}" y="${y - FONT - 2}" height="${LINE}" width="0">` +
-      `<animate attributeName="width" values="${widths.join(";")}" calcMode="discrete" begin="${f(time)}s" dur="${f(typeDur)}s" fill="freeze"/>` +
-      `</rect></clipPath>`;
-
     // prompt
     rows.push(
       `<g opacity="0">${appear(time - 0.25)}<text x="${PAD_X}" y="${y}"><tspan fill="${t.green}">➜</tspan></text>` +
       `<text x="${PAD_X + 3 * CHAR}" y="${y}" fill="${t.blue}">~</text></g>`
     );
     // typed command
-    rows.push(`<text x="${cmdX}" y="${y}" fill="${t.text}" clip-path="url(#c${i})">${esc(block.cmd)}</text>`);
+    // each character is its own element that appears when the cursor passes it
+    // (no clip-path masks: Safari/Firefox render those inconsistently inside <img>)
+    [...block.cmd].forEach((ch, k) => {
+      if (ch === " ") return;
+      rows.push(
+        `<text x="${cmdX + k * CHAR}" y="${y}" fill="${t.text}" opacity="0">${appear(time + (k + 1) * TYPE)}${esc(ch)}</text>`
+      );
+    });
     // cursor following the typing
     const xs = Array.from({ length: n + 1 }, (_, k) => cmdX + k * CHAR);
     rows.push(
