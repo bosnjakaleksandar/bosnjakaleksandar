@@ -1,10 +1,10 @@
 <div align="center">
 
-# Hi, I'm Aleksandar 👋
-
-### Frontend Developer from Novi Sad, Serbia 🇷🇸
-
-I build modern web applications with a focus on clean UI, maintainable frontend architecture and real-world product development.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
+  <img src="./assets/terminal-dark.svg" width="100%" alt="Aleksandar Bošnjak — Frontend Developer from Novi Sad, Serbia" />
+</picture>
 
 </div>
 
@@ -81,10 +81,42 @@ Experience working with:
 
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph" />
+</picture>
+
 <img
   src="https://streak-stats.demolab.com?user=bosnjakaleksandar&theme=tokyonight&hide_border=true"
   alt="GitHub Streak"
 />
+
+</div>
+
+---
+
+## 🎮 Four in a Row — Community vs. my bot
+
+Everyone who visits plays **one move** as 🔴 — click a column number and press **Create**.
+A GitHub Action plays the move, my minimax bot 🟡 answers, and the board below updates in about a minute.
+
+<div align="center">
+
+<!-- GAME:START -->
+**Score** — Community 🔴 0 · Bot 🟡 0 · Draws 0
+
+| [**1** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%201&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) | [**2** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%202&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) | [**3** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%203&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) | [**4** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%204&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) | [**5** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%205&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) | [**6** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%206&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) | [**7** ⬇️](https://github.com/bosnjakaleksandar/bosnjakaleksandar/issues/new?title=game%3A%20drop%207&body=Just%20click%20**Create**%20%E2%80%94%20the%20bot%20will%20answer%20in%20about%20a%20minute%20%F0%9F%A4%96) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+
+<sub>A fresh board — make the first move!</sub>
+<!-- GAME:END -->
 
 </div>
 

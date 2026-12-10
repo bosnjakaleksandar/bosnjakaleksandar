@@ -1,0 +1,62 @@
+name: Four in a Row
+
+# A visitor clicks a column in the README, which opens an issue titled "game: drop <1-7>".
+# This workflow plays the move, lets the bot answer, updates README.md and closes the issue.
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: readme-write
+  cancel-in-progress: false
+
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'game:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Play move
+        id: play
+        env:
+          # Untrusted input: passed through env, never interpolated into the script.
+          TITLE: ${{ github.event.issue.title }}
+          PLAYER: ${{ github.event.issue.user.login }}
+        run: |
+          COL=$(printf '%s' "$TITLE" | sed -nE 's/^game: drop ([1-7])[[:space:]]*$/\1/p')
+          if [ -z "$COL" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "message=I couldn't read that move. Use the column links on my profile 🙂" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/game.mjs move "$COL" "$PLAYER"
+
+      - name: Commit
+        if: steps.play.outputs.ok == 'true'
+        env:
+          PLAYER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md game/state.json
+          git commit -m "game: move by $PLAYER"
+          git pull --rebase
+          git push
+
+      - name: Reply and close
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          MESSAGE: ${{ steps.play.outputs.message }}
+        with:
+          script: |
+            const msg = process.env.MESSAGE || 'Something went wrong with this move — please try again.';
+            const body = `${msg}\n\n👉 Back to the board: https://github.com/${context.repo.owner}`;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number, state: 'closed' });
