@@ -112,10 +112,12 @@ A GitHub Action plays the move, my minimax bot 🟡 answers, and the board below
 | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
 | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
 | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
-| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
-| ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | 🟡 | ⚪ | ⚪ | ⚪ |
+| ⚪ | ⚪ | ⚪ | 🔴 | ⚪ | ⚪ | ⚪ |
 
-<sub>A fresh board — make the first move!</sub>
+<sub>Last moves: 🟡 bot → 4 · 🔴 [bosnjakaleksandar](https://github.com/bosnjakaleksandar) → 4</sub>
+
+<sub>Top players: [bosnjakaleksandar](https://github.com/bosnjakaleksandar) (1)</sub>
 <!-- GAME:END -->
 
 </div>

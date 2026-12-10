@@ -40,7 +40,7 @@
       0,
       0,
       0,
-      0,
+      2,
       0,
       0,
       0
@@ -49,18 +49,31 @@
       0,
       0,
       0,
-      0,
+      1,
       0,
       0,
       0
     ]
   ],
-  "moves": [],
+  "moves": [
+    {
+      "user": "bot",
+      "col": 4,
+      "who": "bot"
+    },
+    {
+      "user": "bosnjakaleksandar",
+      "col": 4,
+      "who": "community"
+    }
+  ],
   "score": {
     "community": 0,
     "bot": 0,
     "draws": 0
   },
   "lastGame": null,
-  "players": {}
+  "players": {
+    "bosnjakaleksandar": 1
+  }
 }
